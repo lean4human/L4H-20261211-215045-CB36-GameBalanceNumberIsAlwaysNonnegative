@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite type of size zero represents the empty vertex set. Graphs with isolated vertices and disconnected graphs are included at every appropriate size.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "The graph quantification keeps every finite simple graph in the domain of Open Question Two.",
+      "definitions": "A finite vertex set can be numbered by the finite type of its cardinality. Relabeling transports legal histories and preserves the edge counts.",
+      "dependencies": "The scope uses natural numbers, the finite type and the Mathlib simple graph representation with decidable adjacency.",
+      "hypotheses": "The graph type supplies symmetry and excludes loops and parallel edges. The decidable relation permits finite enumeration and adds no graph restriction.",
+      "nonvacuity": "Each finite vertex type admits an edgeless graph, and graph enumeration places no condition on which vertices are adjacent.",
+      "quantifiers": "The target ranges over every natural vertex count and every simple graph on the finite type of that size.",
+      "scope_and_credit": "Krop, Mittal and Wigal ask about any graph in Open Question Two on page ten. Page two provides the finite graph game context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero play terminates before any choice. At even and odd sizes the same recursion uses exactly the available number of moves.",
+      "clause": "legal-moves-and-labels",
+      "conclusion": "Every reached play follows the alternating one-vertex moves and the fixed labels stated in Section One.",
+      "definitions": "The true turn flag gives Admirable the move. Inserting into the zero set labels its chosen vertex zero. At an Impish move the removed vertex stays outside that set and has label one.",
+      "dependencies": "The move rules use the natural number recursor and finite set membership, erasure, insertion and initialization.",
+      "hypotheses": "All vertices start unplayed and the zero set starts empty. Each move removes exactly the chosen vertex from the unplayed set and switches the turn.",
+      "nonvacuity": "The remaining move count equals the number of unplayed vertices in every reached position, so each positive count has a legal move.",
+      "quantifiers": "Each Admirable node includes every available vertex. Each Impish node requires a legal choice among the available vertices.",
+      "scope_and_credit": "The authors give the zero and one labeling rules on page two. The standard Admirable start is identified there when the Impish-start variant is introduced.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both counts vanish in an edgeless graph. The filtered count is at most the total edge count, so natural subtraction yields the correct complementary count.",
+      "clause": "edge-labels-and-counts",
+      "conclusion": "The filtered edge count supplies the paper’s one-labeled edge count, and subtracting it from the total supplies the zero-labeled edge count.",
+      "definitions": "An edge gets label one exactly when its two endpoints have different labels. The remaining edges, with equal labels, are counted as label zero.",
+      "dependencies": "The edge count uses Mathlib’s finite set of unordered graph edges together with finite set filtering and cardinality.",
+      "hypotheses": "Every vertex has its final label by the time the edge counts are used. The complement of the zero set then consists of the one-labeled vertices.",
+      "nonvacuity": "An edge with one endpoint in each label class contributes once because the filter retains an unordered edge as a single element.",
+      "quantifiers": "The edge filter ranges over the edges of the chosen graph. The membership test quantifies over both orientations of the endpoints.",
+      "scope_and_credit": "Section One on page two defines edge labels by endpoint sum modulo two and identifies the two counts used by the balance game on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A terminal with no edges has payoff zero. The signed subtraction also represents negative terminal payoffs when zero-labeled edges predominate.",
+      "clause": "signed-score-and-optimal-play",
+      "conclusion": "A minimum is nonnegative exactly when every available continuation is nonnegative. A maximum is nonnegative exactly when some available continuation is nonnegative.",
+      "definitions": "The payoff is the integer difference obtained by subtracting the number of zero-labeled edges from the number of one-labeled edges.",
+      "dependencies": "Integer subtraction and order supply the leaf test. Finite backward induction relates the Boolean turn recursion to the paper’s optimal value.",
+      "hypotheses": "The game is finite and has complete information. Every reachable position before termination has at least one legal choice.",
+      "nonvacuity": "Both players act at their reachable turns. The terminal predicate directly evaluates the signed score after the last move.",
+      "quantifiers": "For each legal move at the minimizing turn the threshold must survive, and at the maximizing turn at least one legal move must preserve it.",
+      "scope_and_credit": "Section Four on page ten defines the signed payoff and the minimizing and maximizing players. It supplies the rules used by Open Question Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and one-vertex simple graphs score zero. General graphs retain the same threshold and may have either parity of vertex count.",
+      "clause": "universal-nonnegative-threshold",
+      "conclusion": "The positive proposition states universal nonnegativity of the balance number. Its negation gives a finite simple graph whose optimal value is negative.",
+      "definitions": "The balance number is the value under optimal play. The recursive predicate tests whether Impish can secure a terminal score of at least zero.",
+      "dependencies": "The target depends on the graph and signed score definitions and the finite-game threshold equivalence under backward induction.",
+      "hypotheses": "The starting state has Admirable to move and every vertex available. The threshold is checked when all vertices have acquired labels.",
+      "nonvacuity": "The threshold is fixed at zero at the leaves, and the recurrence quantifies over the actual legal responses of both players.",
+      "quantifiers": "The assertion applies to every finite size and every simple graph of that size, with the threshold evaluated from the initial position.",
+      "scope_and_credit": "Open Question Two on page ten is the full proposition. Theorem Four dot One establishes it on paths with at least two vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size zero gives the terminal state immediately. For a single vertex the first move labels it zero and the graph has no edges.",
+      "clause": "vertex-count-and-observable-moves",
+      "conclusion": "The state therefore preserves everything needed to evaluate optimal play in the observed alternating game.",
+      "definitions": "The recursion records the unplayed set, the zero-labeled set and the turn. Played vertices outside the zero set are labeled one.",
+      "dependencies": "Natural number recursion tracks the remaining move count and finite sets retain the two vertex classes needed during play.",
+      "hypotheses": "Legal choices depend on the unplayed set, and the terminal score depends on the final labels. Histories producing the same state have the same continuation game.",
+      "nonvacuity": "Erasing one available vertex reduces the state size by one, so each branch reaches a fully labeled position after the specified number of moves.",
+      "quantifiers": "All finite sizes are allowed. Both players choose with knowledge of the public position produced by earlier moves.",
+      "scope_and_credit": "The frozen assumptions make the game conventions explicit. The public labeling rules on page two support the perfect-information reading.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "507ad6642b78fd70e4b025ccde88f4fb43adad15a659dc61144baeb41821e2d1",
+  "repository": "lean4human/L4H-20261211-215045-CB36-GameBalanceNumberIsAlwaysNonnegative",
+  "reviewer_operation": "site-review-cxrFYG-hGS9oQlz4IwxOkas9TsbPczvdTzTLNt37Yqs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Open Question Two on page ten of the first arXiv version against the balance game definition there, the alternating move and edge label rules on page two, and the frozen manuscript and Lean target. The target ranges over every finite simple graph, starts with Admirable, follows the stated vertex labels and evaluates the signed edge discrepancy. Backward induction identifies its nonnegative threshold with Impish having a legal response against each possible play by Admirable. The paper gives a path case in Theorem Four dot One and restates the same question in Ising model language.",
+  "source_digest": "6a3dd31373d03dffde52fee6628374f7a779b8613b27cba261d79aec18f0ab4a",
+  "target_id": "proposition"
+}

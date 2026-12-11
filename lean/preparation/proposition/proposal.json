@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the balance game on a finite simple graph $G=(V,E)$, Admirable and Impish take turns choosing one previously unlabeled vertex, with Admirable moving first.",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "  ∀ (n : Nat) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Admirable and Impish take turns choosing one previously unlabeled vertex, with Admirable moving first. Admirable labels each chosen vertex $0$, and Impish labels each chosen vertex $1$.",
+      "id": "legal-moves-and-labels",
+      "lean_fragment": "        (fun _ next admirableTurn unplayed zeros =>\n          match admirableTurn with\n          | true => ∀ v ∈ unplayed, next false (unplayed.erase v) (insert v zeros)\n          | false => ∃ v ∈ unplayed, next true (unplayed.erase v) zeros)\n    impishCanForceNonnegative n true Finset.univ ∅",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After all vertices are labeled, each edge receives the sum of its endpoint labels modulo $2$. Let $e_0$ and $e_1$ count the edges labeled $0$ and $1$, respectively.",
+      "id": "edge-labels-and-counts",
+      "lean_fragment": "    let discrepancy : Finset (Fin n) → Int := fun zeros =>\n      let onesCount := (G.edgeFinset.filter\n        (fun e => ∃ u ∈ e, ∃ v ∈ e, u ∈ zeros ∧ v ∉ zeros)).card\n      let zerosCount := G.edgeFinset.card - onesCount",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Admirable minimizes the signed discrepancy $d=e_1-e_0$, and Impish maximizes it. The value under optimal play by both players is the game balance number $b_g(G)$.",
+      "id": "signed-score-and-optimal-play",
+      "lean_fragment": "      (onesCount : Int) - (zerosCount : Int)\n    let impishCanForceNonnegative : Nat → Bool → Finset (Fin n) → Finset (Fin n) → Prop :=\n      Nat.rec (motive := fun _ => Bool → Finset (Fin n) → Finset (Fin n) → Prop)\n        (fun _ _ zeros => 0 ≤ discrepancy zeros)\n        (fun _ next admirableTurn unplayed zeros =>\n          match admirableTurn with\n          | true => ∀ v ∈ unplayed, next false (unplayed.erase v) (insert v zeros)\n          | false => ∃ v ∈ unplayed, next true (unplayed.erase v) zeros)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $b_g(G)\\ge 0$ hold for every finite simple graph $G$?",
+      "id": "universal-nonnegative-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : Nat) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    let discrepancy : Finset (Fin n) → Int := fun zeros =>\n      let onesCount := (G.edgeFinset.filter\n        (fun e => ∃ u ∈ e, ∃ v ∈ e, u ∈ zeros ∧ v ∉ zeros)).card\n      let zerosCount := G.edgeFinset.card - onesCount\n      (onesCount : Int) - (zerosCount : Int)\n    let impishCanForceNonnegative : Nat → Bool → Finset (Fin n) → Finset (Fin n) → Prop :=\n      Nat.rec (motive := fun _ => Bool → Finset (Fin n) → Finset (Fin n) → Prop)\n        (fun _ _ zeros => 0 ≤ discrepancy zeros)\n        (fun _ next admirableTurn unplayed zeros =>\n          match admirableTurn with\n          | true => ∀ v ∈ unplayed, next false (unplayed.erase v) (insert v zeros)\n          | false => ∃ v ∈ unplayed, next true (unplayed.erase v) zeros)\n    impishCanForceNonnegative n true Finset.univ ∅",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set may have any finite size, including zero. Both players can see all previous moves.",
+      "id": "vertex-count-and-observable-moves",
+      "lean_fragment": "    let impishCanForceNonnegative : Nat → Bool → Finset (Fin n) → Finset (Fin n) → Prop :=\n      Nat.rec (motive := fun _ => Bool → Finset (Fin n) → Finset (Fin n) → Prop)\n        (fun _ _ zeros => 0 ≤ discrepancy zeros)\n        (fun _ next admirableTurn unplayed zeros =>\n          match admirableTurn with\n          | true => ∀ v ∈ unplayed, next false (unplayed.erase v) (insert v zeros)\n          | false => ∃ v ∈ unplayed, next true (unplayed.erase v) zeros)\n    impishCanForceNonnegative n true Finset.univ ∅",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-60c2c9b54ee3468dbfb1ce687b869c3ea90dafaf",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes optimal play as the ability of Impish to guarantee at least as many edges with differently labeled endpoints as edges with equally labeled endpoints, against every legal play by Admirable.",
+      "credit": "Elliot Krop, Aryan Mittal and Michael C. Wigal introduced the balance game and posed Open Question Two. Their Theorem Four dot One proves the bound for paths with at least two vertices.",
+      "motivation": "The authors found that Impish can secure a nonnegative signed edge discrepancy on paths. They ask whether that guarantee extends to every finite simple graph.",
+      "statement": "In the balance game on a finite simple graph $G=(V,E)$, Admirable and Impish take turns choosing one previously unlabeled vertex, with Admirable moving first. Admirable labels each chosen vertex $0$, and Impish labels each chosen vertex $1$. After all vertices are labeled, each edge receives the sum of its endpoint labels modulo $2$. Let $e_0$ and $e_1$ count the edges labeled $0$ and $1$, respectively.\n\nAdmirable minimizes the signed discrepancy $d=e_1-e_0$, and Impish maximizes it. The value under optimal play by both players is the game balance number $b_g(G)$. Does $b_g(G)\\ge 0$ hold for every finite simple graph $G$?",
+      "title": "Is the Game Balance Number Always Nonnegative?"
+    },
+    "zh": {
+      "contribution": "Lean 目标把双方最优落子下的非负性表述为 Impish 的策略保证。无论 Admirable 怎样合法落子，Impish 都能使连接不同标号顶点的边至少与连接相同标号顶点的边一样多。",
+      "credit": "Elliot Krop、Aryan Mittal 和 Michael C. Wigal 引入平衡博弈并提出开放问题二。他们在定理四点一中证明了至少有两个顶点的路径满足所问下界。",
+      "motivation": "作者证明了在至少有两个顶点的路径上，Impish 能保证终局的有符号差值非负。他们询问这一保证能否推广到所有有限简单图。",
+      "statement": "在有限简单图 $G=(V,E)$ 上，Admirable 和 Impish 轮流选取一个尚未标号的顶点，由 Admirable 先手。Admirable 将自己选取的顶点标为 $0$，Impish 将自己选取的顶点标为 $1$。所有顶点都标号后，每条边的标号为两个端点的标号之和模 $2$。设 $e_0$ 和 $e_1$ 分别为标号为 $0$ 和 $1$ 的边数。\n\nAdmirable 要使有符号差值 $d=e_1-e_0$ 尽可能小，Impish 要使其尽可能大。双方都采取最优策略时的数值称为平衡博弈数 $b_g(G)$。是否每个有限简单图 $G$ 都满足 $b_g(G)\\ge 0$？",
+      "title": "平衡博弈数是否总是非负？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215045-CB36-GameBalanceNumberIsAlwaysNonnegative",
+  "review_scope": {
+    "boundary_cases": "The empty and one-vertex cases have no edges and score zero. Both parities, isolated vertices and disconnected finite graphs lie in the domain.",
+    "correspondence": {
+      "conclusion": "Impish can force a nonnegative signed terminal score from the initial position on every finite simple graph.",
+      "correspondence": "Finite backward induction converts threshold comparisons of minima and maxima to the universal and existential continuations used in the target, with the signed terminal threshold as the base case.",
+      "definitions": "Vertices receive player-specific labels in the alternating game. Edge labels come from the sum modulo two, and the terminal score is the count of one-labeled edges less the count of zero-labeled edges.",
+      "hypotheses": "The graph is finite and simple. Admirable moves first. Each turn labels a previously unlabeled vertex with the label assigned to that player.",
+      "reviewer": "site-review-cxrFYG-hGS9oQlz4IwxOkas9TsbPczvdTzTLNt37Yqs",
+      "scope": "The target registers the full Open Question Two. The path result is a special case, and the absolute-discrepancy tree-path comparison is the independent Conjecture Three dot Two.",
+      "source_statement": "Open Question Two in Section Four asks whether the optimal game balance number is nonnegative for every graph."
+    },
+    "dependencies": "The Lean file imports Mathlib and uses its finite simple graph, edge set, finite set, natural number and integer constructions.",
+    "domains": "Numbering the vertices of any finite simple graph by a finite integer type yields the finite vertex type used by Lean and preserves plays and terminal scores.",
+    "nonvacuity": "At each positive remaining move count the unplayed set has the same positive size. Each branch ends with all vertices labeled and the signed score evaluated.",
+    "preparer": "site-publication-60c2c9b54ee3468dbfb1ce687b869c3ea90dafaf",
+    "reviewer": "site-review-cxrFYG-hGS9oQlz4IwxOkas9TsbPczvdTzTLNt37Yqs",
+    "source_sha256": "6a3dd31373d03dffde52fee6628374f7a779b8613b27cba261d79aec18f0ab4a",
+    "target_digest": "d2e667e79d91e18d16e545e263770021189a26dd61c2eb4507ae1a5a6c8a60fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elliot Krop",
+      "Aryan Mittal",
+      "Michael C. Wigal"
+    ],
+    "locator": "First arXiv version, Section Four, page ten, Open Question Two. The signed objective is defined on the same page and the rules of play are given in Section One, page two.",
+    "path": "README.md",
+    "prior_credit": "Elliot Krop, Aryan Mittal, and Michael C. Wigal introduced the balance game, proved nonnegativity for paths, and asked whether it holds for every graph.",
+    "revision": "60c2c9b54ee3468dbfb1ce687b869c3ea90dafaf",
+    "sha256": "6a3dd31373d03dffde52fee6628374f7a779b8613b27cba261d79aec18f0ab4a"
+  },
+  "source_digest": "6a3dd31373d03dffde52fee6628374f7a779b8613b27cba261d79aec18f0ab4a",
+  "sources": {
+    "README.md": {
+      "sha256": "6a3dd31373d03dffde52fee6628374f7a779b8613b27cba261d79aec18f0ab4a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : Nat) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    let discrepancy : Finset (Fin n) → Int := fun zeros =>\n      let onesCount := (G.edgeFinset.filter\n        (fun e => ∃ u ∈ e, ∃ v ∈ e, u ∈ zeros ∧ v ∉ zeros)).card\n      let zerosCount := G.edgeFinset.card - onesCount\n      (onesCount : Int) - (zerosCount : Int)\n    let impishCanForceNonnegative : Nat → Bool → Finset (Fin n) → Finset (Fin n) → Prop :=\n      Nat.rec (motive := fun _ => Bool → Finset (Fin n) → Finset (Fin n) → Prop)\n        (fun _ _ zeros => 0 ≤ discrepancy zeros)\n        (fun _ next admirableTurn unplayed zeros =>\n          match admirableTurn with\n          | true => ∀ v ∈ unplayed, next false (unplayed.erase v) (insert v zeros)\n          | false => ∃ v ∈ unplayed, next true (unplayed.erase v) zeros)\n    impishCanForceNonnegative n true Finset.univ ∅\n",
+    "state": "preparing",
+    "target_digest": "d2e667e79d91e18d16e545e263770021189a26dd61c2eb4507ae1a5a6c8a60fd"
+  },
+  "target_id": "proposition"
+}

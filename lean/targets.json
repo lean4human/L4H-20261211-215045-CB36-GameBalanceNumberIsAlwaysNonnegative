@@ -24,6 +24,30 @@
           "value": "解答将确定 Impish 能否在每个有限简单图上保证终局中连接异号顶点的边至少与连接同号顶点的边一样多。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty and one-vertex cases have no edges and score zero. Both parities, isolated vertices and disconnected finite graphs lie in the domain.",
+        "correspondence": {
+          "conclusion": "Impish can force a nonnegative signed terminal score from the initial position on every finite simple graph.",
+          "correspondence": "Finite backward induction converts threshold comparisons of minima and maxima to the universal and existential continuations used in the target, with the signed terminal threshold as the base case.",
+          "definitions": "Vertices receive player-specific labels in the alternating game. Edge labels come from the sum modulo two, and the terminal score is the count of one-labeled edges less the count of zero-labeled edges.",
+          "hypotheses": "The graph is finite and simple. Admirable moves first. Each turn labels a previously unlabeled vertex with the label assigned to that player.",
+          "reviewer": "site-review-cxrFYG-hGS9oQlz4IwxOkas9TsbPczvdTzTLNt37Yqs",
+          "scope": "The target registers the full Open Question Two. The path result is a special case, and the absolute-discrepancy tree-path comparison is the independent Conjecture Three dot Two.",
+          "source_statement": "Open Question Two in Section Four asks whether the optimal game balance number is nonnegative for every graph."
+        },
+        "dependencies": "The Lean file imports Mathlib and uses its finite simple graph, edge set, finite set, natural number and integer constructions.",
+        "domains": "Numbering the vertices of any finite simple graph by a finite integer type yields the finite vertex type used by Lean and preserves plays and terminal scores.",
+        "evidence": {
+          "audit_sha256": "78b7758dd076d16b647e73d851f49fca38b5b5dd831cf2ced36b6c8257b6828d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "507ad6642b78fd70e4b025ccde88f4fb43adad15a659dc61144baeb41821e2d1"
+        },
+        "nonvacuity": "At each positive remaining move count the unplayed set has the same positive size. Each branch ends with all vertices labeled and the signed score evaluated.",
+        "preparer": "site-publication-60c2c9b54ee3468dbfb1ce687b869c3ea90dafaf",
+        "reviewer": "site-review-cxrFYG-hGS9oQlz4IwxOkas9TsbPczvdTzTLNt37Yqs",
+        "source_sha256": "6a3dd31373d03dffde52fee6628374f7a779b8613b27cba261d79aec18f0ab4a",
+        "target_digest": "d2e667e79d91e18d16e545e263770021189a26dd61c2eb4507ae1a5a6c8a60fd"
+      },
       "source": {
         "authors": [
           "Elliot Krop",
@@ -36,7 +60,7 @@
         "revision": "60c2c9b54ee3468dbfb1ce687b869c3ea90dafaf",
         "sha256": "6a3dd31373d03dffde52fee6628374f7a779b8613b27cba261d79aec18f0ab4a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d2e667e79d91e18d16e545e263770021189a26dd61c2eb4507ae1a5a6c8a60fd"
     }
   }

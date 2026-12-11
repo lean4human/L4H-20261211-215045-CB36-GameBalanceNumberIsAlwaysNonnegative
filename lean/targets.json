@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215045-CB36-GameBalanceNumberIsAlwaysNonnegative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the balance game on a finite simple graph $G=(V,E)$, Admirable and Impish take turns choosing one previously unlabeled vertex, with Admirable moving first. Admirable labels each chosen vertex $0$, and Impish labels each chosen vertex $1$. After all vertices are labeled, each edge receives the sum of its endpoint labels modulo $2$. Let $e_0$ and $e_1$ count the edges labeled $0$ and $1$, respectively.\n\nAdmirable minimizes the signed discrepancy $d=e_1-e_0$, and Impish maximizes it. The value under optimal play by both players is the game balance number $b_g(G)$. Does $b_g(G)\\ge 0$ hold for every finite simple graph $G$?",
+          "title": "Is the Game Balance Number Always Nonnegative?",
+          "value": "A resolution determines whether Impish can always guarantee at least as many edges joining differently labeled vertices as edges joining equally labeled vertices."
+        },
+        "zh": {
+          "statement": "在有限简单图 $G=(V,E)$ 上，Admirable 和 Impish 轮流选取一个尚未标号的顶点，由 Admirable 先手。Admirable 将自己选取的顶点标为 $0$，Impish 将自己选取的顶点标为 $1$。所有顶点都标号后，每条边的标号为两个端点的标号之和模 $2$。设 $e_0$ 和 $e_1$ 分别为标号为 $0$ 和 $1$ 的边数。\n\nAdmirable 要使有符号差值 $d=e_1-e_0$ 尽可能小，Impish 要使其尽可能大。双方都采取最优策略时的数值称为平衡博弈数 $b_g(G)$。是否每个有限简单图 $G$ 都满足 $b_g(G)\\ge 0$？",
+          "title": "平衡博弈数是否总是非负？",
+          "value": "解答将确定 Impish 能否在每个有限简单图上保证终局中连接异号顶点的边至少与连接同号顶点的边一样多。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elliot Krop",
+          "Aryan Mittal",
+          "Michael C. Wigal"
+        ],
+        "locator": "First arXiv version, Section Four, page ten, Open Question Two. The signed objective is defined on the same page and the rules of play are given in Section One, page two.",
+        "path": "README.md",
+        "prior_credit": "Elliot Krop, Aryan Mittal, and Michael C. Wigal introduced the balance game, proved nonnegativity for paths, and asked whether it holds for every graph.",
+        "revision": "60c2c9b54ee3468dbfb1ce687b869c3ea90dafaf",
+        "sha256": "6a3dd31373d03dffde52fee6628374f7a779b8613b27cba261d79aec18f0ab4a"
+      },
+      "state": "preparing",
+      "target_digest": "d2e667e79d91e18d16e545e263770021189a26dd61c2eb4507ae1a5a6c8a60fd"
+    }
+  }
 }
